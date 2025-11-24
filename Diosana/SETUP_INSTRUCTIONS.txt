@@ -1,0 +1,17 @@
+═══════════════════════════════════════════════
+   QUICK SETUP - 2 STEPS ONLY!
+═══════════════════════════════════════════════
+
+STEP 1: Create Database Tables
+───────────────────────────────
+   Open in browser:
+   http://localhost/sanchez/QUICK_FIX.php
+
+STEP 2: Use the App
+───────────────────────────────
+   http://localhost/sanchez/index.php
+
+═══════════════════════════════════════════════
+   DONE! That's it!
+═══════════════════════════════════════════════
+

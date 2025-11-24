@@ -1,0 +1,22 @@
+⚠️ IMPORTANT: YOU MUST CREATE TABLES FIRST! ⚠️
+
+═══════════════════════════════════════════════════
+
+📌 STEP 1: Create the Database Tables
+
+   Open in your browser:
+   http://localhost/sanchez/QUICK_FIX.php
+
+   This will create all tables automatically.
+
+═══════════════════════════════════════════════════
+
+📌 STEP 2: Done!
+
+   After running QUICK_FIX.php, you can use the app:
+   http://localhost/sanchez/index.php
+
+═══════════════════════════════════════════════════
+
+✨ That's it! Just 1 step!
+

@@ -1,0 +1,69 @@
+=== SUPER SIMPLE PHP DATABASE CODE ===
+
+1. CONFIG (config.php):
+   <?php
+   $conn = new mysqli("localhost", "root", "", "clinic");
+   ?>
+
+2. SHOW DATA (index.php):
+   <?php
+   require_once '../config.php';
+   $result = $conn->query("SELECT * FROM TableName");
+   while($row = $result->fetch_assoc()){
+       echo $row['columnName'];
+   }
+   ?>
+
+3. ADD DATA (create.php):
+   <?php
+   require_once '../config.php';
+   if($_POST){
+       $name = $_POST['name'];
+       $sql = "INSERT INTO TableName (column) VALUES ('$name')";
+       $conn->query($sql);
+       header("location: index.php");
+   }
+   ?>
+   <form method="post">
+       <input name="name">
+       <button>Save</button>
+   </form>
+
+4. EDIT DATA (edit.php):
+   <?php
+   require_once '../config.php';
+   if($_GET){
+       $id = $_GET['id'];
+       $result = $conn->query("SELECT * FROM TableName WHERE id=$id");
+       $row = $result->fetch_assoc();
+   }
+   if($_POST){
+       $id = $_POST['id'];
+       $name = $_POST['name'];
+       $sql = "UPDATE TableName SET column='$name' WHERE id=$id";
+       $conn->query($sql);
+       header("location: index.php");
+   }
+   ?>
+   <form method="post">
+       <input type="hidden" name="id" value="<?php echo $row['id']; ?>">
+       <input name="name" value="<?php echo $row['column']; ?>">
+       <button>Save</button>
+   </form>
+
+5. DELETE DATA (delete.php):
+   <?php
+   require_once '../config.php';
+   if($_GET['id']){
+       $conn->query("DELETE FROM TableName WHERE id=".$_GET['id']);
+   }
+   header("location: index.php");
+   ?>
+
+=== EASY TO REMEMBER ===
+- $conn = database connection
+- query() = run SQL
+- fetch_assoc() = get one row
+- $_POST = form data
+- $_GET = URL data
+
